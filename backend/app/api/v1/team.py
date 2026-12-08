@@ -3,9 +3,10 @@ from fastapi import APIRouter,Depends,HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from ...core.database import get_db
+from ...core.security import require_admin
 from ...models import Role,TeamMember
 
-router=APIRouter(prefix='/team',tags=['team'])
+router=APIRouter(prefix='/team',tags=['team'],dependencies=[Depends(require_admin)])
 @router.get('/members')
 async def members(db:AsyncSession=Depends(get_db)):
     rows=(await db.scalars(select(TeamMember))).all();return [{'id':m.id,'name':m.name,'email':m.email,'mobile':m.mobile,'role_id':m.role_id,'status':m.status} for m in rows]

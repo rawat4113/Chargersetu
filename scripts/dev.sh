@@ -13,4 +13,4 @@ pnpm install
 API_PID=$!
 cleanup() { kill "$API_PID" 2>/dev/null || true; wait "$API_PID" 2>/dev/null || true; }
 trap cleanup EXIT INT TERM
-pnpm --dir frontend dev -- --host 0.0.0.0 --port 3000
+pnpm --dir frontend dev --host 0.0.0.0 --port 3000

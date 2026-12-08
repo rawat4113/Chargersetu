@@ -1,11 +1,14 @@
-from fastapi import HTTPException, status
+from fastapi import Depends, HTTPException
 
-DEMO_ROLE_PERMISSIONS = {
-    'Admin': {'*'},
-    'Service Engg': {'chargers.manage', 'ocpp.operate', 'tickets.manage'},
-}
+from ..api.v1.auth import session_context
+from ..models.auth import UserAccount
 
-def require_permission(permission: str, role: str = 'Admin') -> None:
-    granted = DEMO_ROLE_PERMISSIONS.get(role, set())
-    if '*' not in granted and permission not in granted:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail='Permission denied')
+
+async def require_authenticated(context: dict = Depends(session_context)) -> UserAccount:
+    return context['user']
+
+
+async def require_admin(user: UserAccount = Depends(require_authenticated)) -> UserAccount:
+    if user.role != 'admin':
+        raise HTTPException(status_code=403, detail='Administrator access is required.')
+    return user

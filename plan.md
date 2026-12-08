@@ -45,3 +45,10 @@ Implement FastAPI routers for analytics, partners, stations, chargers, charging 
 ## Build and serving workflow
 
 Use pnpm for the React/Vite workspace and Python `venv` + `pip` for FastAPI. `scripts/dev.sh` will prepare dependencies and start both services; README will also explain split service commands, environment setup, API docs, seeded demo use, and standalone frontend fallback. The managed Preview runs the frontend on its configured port 3000. Keep browser-facing URLs relative. Add `public/manus-routes.json` covering all implemented page routes before starting the first dev server and keep it synchronized with route changes. Enable host-managed diagnostics for TypeScript, JavaScript, Python, JSON, HTML, and CSS before first application code.
+
+
+## Authentication and production serving
+
+Use the user's explicitly requested username/password accounts rather than a third-party sign-in provider. A one-time protected `INITIAL_ADMIN_SETUP_TOKEN` gates creation of the first administrator; no setup path remains after that admin claim is persisted. Store Argon2 hashes, opaque hashed session tokens, CSRF tokens, expiry, and login throttles in managed SQL. Employees are created only by an administrator, and the Team page lists persistent login accounts. All business API routes require an authenticated session; both employee-account management and legacy team/role APIs require the admin role.
+
+Do not recreate the former demo dataset or simulator on startup: preserve the clean network state. Local development uses SQLite; hosted Preview and production use the managed MySQL-compatible database. The production container builds the existing Vite frontend, runs FastAPI, and serves frontend assets and SPA fallback from the same origin. Deployment routes send `/api/*`, `/ws/*`, and health paths to the server and page routes to the static SPA. Secrets are runtime configuration, not build arguments. Publishing is not part of implementation.

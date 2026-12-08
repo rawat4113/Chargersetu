@@ -20,6 +20,10 @@ class StationCreate(BaseModel):
     name: str
     address: str = ''
     city: str = ''
+    state: str = ''
+    postal_code: str = ''
+    status: str = 'Active'
+    documents: str = ''
     latitude: float = 0
     longitude: float = 0
     onsite_contact: str = ''
@@ -31,6 +35,10 @@ class ChargerCreate(BaseModel):
     power_kw: float = 7.4
     connector_count: int = 1
     model: str = 'ChargeSetu'
+    manufacturer: str = 'Chargesetu'
+    serial_number: str = ''
+    firmware_version: str = 'Not available'
+    roaming_available: bool = False
 
 class OcppCommand(BaseModel):
     charger_id: str

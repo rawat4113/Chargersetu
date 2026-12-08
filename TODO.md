@@ -95,3 +95,13 @@
 - [ ] CSV exports download the active filtered/displayed data; PDF exports work where requested; sticker/QR previews are printable; documents/firmware upload flows accept files in local/demo mode.
 - [ ] `.env.example` files document frontend and backend values; root README gives one-command setup/run plus split frontend/backend commands, prerequisites, demo account/data behavior, API docs, and OCPP simulator details.
 - [ ] A `GET /manus-routes.json` static route manifest declares every implemented route, including nested and dynamic route patterns, before first dev-server start.
+
+
+## 14. Secure sign-in and clean production startup
+
+- [ ] Before opening any dashboard route, require a valid username/password account session; failed, expired, inactive, or unavailable authentication must leave the dashboard locked.
+- [ ] On an empty account store, expose one-time first-administrator setup only when the protected `INITIAL_ADMIN_SETUP_TOKEN` is configured; require a username and password of at least 12 characters, hash passwords, and permanently prevent a second initial-admin claim.
+- [ ] Let administrators create persistent employee accounts with a username and password of at least 12 characters; restrict employee account administration and legacy Team member/role APIs to administrators.
+- [ ] Protect state-changing requests with CSRF validation, set HTTP-only secure same-site cookies, expire/revoke sessions on logout, and rate-limit failed login attempts.
+- [ ] Keep initial business data clean: startup must not insert demo stations, chargers, sessions, revenue, accounts, or simulator activity.
+- [ ] Serve the built frontend and authenticated FastAPI API/WebSocket from the configured container deployment, with an unauthenticated health endpoint; do not publish without explicit user authorization.

@@ -16,8 +16,8 @@ export function Badge({ children, tone = 'neutral' }: { children: ReactNode; ton
 export function EmptyState({ icon, title, description, action }: { icon?: ReactNode; title: string; description?: string; action?: ReactNode }) {
   return <div className="empty-state"><div className="empty-icon">{icon}</div><h3>{title}</h3>{description && <p>{description}</p>}{action}</div>;
 }
-export function Modal({ title, subtitle, onClose, children, footer }: { title: string; subtitle?: string; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
-  return <div className="modal-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}><section className="modal-card" role="dialog" aria-modal="true"><header className="modal-head"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={18} /></button></header><div className="modal-body">{children}</div>{footer && <footer className="modal-foot">{footer}</footer>}</section></div>;
+export function Modal({ title, subtitle, onClose, children, footer, className = '' }: { title: string; subtitle?: string; onClose: () => void; children: ReactNode; footer?: ReactNode; className?: string }) {
+  return <div className="modal-scrim" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}><section className={`modal-card ${className}`.trim()} role="dialog" aria-modal="true"><header className="modal-head"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div><button className="icon-button" onClick={onClose} aria-label="Close"><X size={18} /></button></header><div className="modal-body">{children}</div>{footer && <footer className="modal-foot">{footer}</footer>}</section></div>;
 }
 export function TableView({ columns, rows, empty = 'No records found.', onRowClick, pageSize = 10, rowKey }: { columns: { key: string; label: string; render?: (value: Row[string], row: Row) => ReactNode; align?: 'left' | 'right' }[]; rows: Row[]; empty?: string; onRowClick?: (row: Row) => void; pageSize?: number; rowKey?: string }) {
   const [sort, setSort] = useState<{ key: string; asc: boolean } | null>(null);
